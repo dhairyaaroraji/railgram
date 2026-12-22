@@ -74,104 +74,65 @@
 
         <!-- 1. HOME -->
         <section class="view-section active" id="view-home">
-          <div class="hero-banner">
-            <span class="hero-eyebrow">One Platform. Every Railway Journey.</span>
-            <h1>Arrive before it matters with India’s intelligent railway companion.</h1>
-            <p>Search trains normally or plan backwards from your exam, interview, flight, or hospital deadline — complete with reporting buffers, delay stress-testing, station guides, and AI journey help.</p>
-            <div class="flex-row">
-              <button class="btn btn-primary btn-lg" onclick="navigate('planner')">Plan by Deadline →</button>
-              <button class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="navigate('search')">Smart Train Search</button>
+          <section class="home-hero" aria-labelledby="homeHeroTitle">
+            <div class="home-hero-copy">
+              <span class="home-kicker"><span class="kicker-dot"></span> YOUR ALL-IN-ONE RAILWAY COMPANION</span>
+              <h2 id="homeHeroTitle">More than just<br/><span>train tickets.</span></h2>
+              <p>Plan smarter, find the right train, and stay ready for every stop along the way.</p>
+              <div class="home-hero-actions">
+                <button class="btn home-primary-btn" type="button" onclick="navigate('search')">Find a train <span aria-hidden="true">→</span></button>
+                <button class="home-text-btn" type="button" onclick="navigate('planner')">Plan around a deadline <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="hero-trust-row"><span class="hero-trust-icon">✓</span> Scheduled timetable clearly labelled</div>
             </div>
-
-            <form class="hero-quick-card" id="homeQuickForm">
-              <div class="form-grid form-grid-3">
-                <div class="field">
-                  <label>From Station</label>
-                  <div class="station-wrap">
-                    <input id="homeSource" placeholder="e.g. Pune Jn (PUNE)" autocomplete="off" required/>
-                    <div class="station-list" id="homeSource-list" hidden></div>
-                  </div>
-                </div>
-                <div class="field">
-                  <label>To Station</label>
-                  <div class="station-wrap">
-                    <input id="homeDest" placeholder="e.g. Mumbai CSMT (CSMT)" autocomplete="off" required/>
-                    <div class="station-list" id="homeDest-list" hidden></div>
-                  </div>
-                </div>
-                <div class="field">
-                  <label>Travel Date</label>
-                  <input id="homeDate" type="date" required/>
-                </div>
+            <div class="home-hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-sun"></div><div class="hero-land hero-land-back"></div><div class="hero-land hero-land-front"></div>
+              <svg class="hero-train" viewBox="0 0 520 300" role="presentation">
+                <defs><linearGradient id="trainBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbbcff"/></linearGradient><linearGradient id="trainNose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a7ff"/><stop offset="1" stop-color="#6c32e8"/></linearGradient></defs>
+                <path d="M35 207h345c53 0 91-24 117-70-27 12-52 13-77-2l-82-49H93c-30 0-51 15-58 46z" fill="url(#trainBody)" stroke="#8d58ff" stroke-width="7"/>
+                <path d="M338 93h-44v70h122l-78-70z" fill="#19123f"/><path d="M266 93h-59v70h59zM193 93h-61v70h61zM119 98h-24c-16 0-26 10-30 26l-4 14h58z" fill="#20114f"/>
+                <path d="M35 177h419c-22 22-48 31-78 31H35z" fill="url(#trainNose)"/><path d="M45 217h366" stroke="#f5caff" stroke-width="8" stroke-linecap="round"/><path d="M74 242h300M112 261h245" stroke="#c7a6ff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                <circle cx="112" cy="209" r="20" fill="#24124f"/><circle cx="112" cy="209" r="9" fill="#bd9cff"/><circle cx="359" cy="207" r="20" fill="#24124f"/><circle cx="359" cy="207" r="9" fill="#bd9cff"/><path d="M446 168l27-23" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+              <div class="art-caption"><span>RAILGRAM</span><small>Every railway journey</small></div>
+              <div class="art-chip"><span>31</span><small>scheduled trains</small></div>
+            </div>
+            <form class="home-search-card" id="homeQuickForm">
+              <div class="home-search-heading"><div><span class="search-eyebrow">START YOUR JOURNEY</span><h3>Where would you like to go?</h3></div><span class="search-route-icon" aria-hidden="true">↗</span></div>
+              <div class="home-search-fields">
+                <div class="field"><label for="homeSource">From</label><div class="station-wrap"><input id="homeSource" placeholder="Choose departure station" autocomplete="off" required/><div class="station-list" id="homeSource-list" hidden></div></div></div>
+                <button class="swap-stations" type="button" onclick="swapInputs('homeSource','homeDest')" aria-label="Swap stations">⇄</button>
+                <div class="field"><label for="homeDest">To</label><div class="station-wrap"><input id="homeDest" placeholder="Choose destination station" autocomplete="off" required/><div class="station-list" id="homeDest-list" hidden></div></div></div>
+                <div class="field home-date-field"><label for="homeDate">Journey date</label><input id="homeDate" type="date" required/></div>
+                <button type="submit" class="btn home-search-submit"><span aria-hidden="true">⌕</span> Search trains</button>
               </div>
-              <div class="flex-row between mt-2">
-                <span class="trust-pill trust-scheduled">31 scheduled trains · 9 corridors · 47 stations</span>
-                <div class="flex-row">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="quickGoDeadline()">Use Deadline Planner</button>
-                  <button type="submit" class="btn btn-primary btn-sm">Search Trains →</button>
-                </div>
-              </div>
+              <div class="home-search-meta"><span><b>47</b> stations</span><span><b>9</b> corridors</span><span class="meta-schedule">Scheduled data · verify before travel</span><button type="button" onclick="quickGoDeadline()">Need to arrive by a certain time? <b>Plan it →</b></button></div>
             </form>
-          </div>
+          </section>
 
-          <div class="grid-4 mt-3">
-            <div class="feature-card" onclick="navigate('planner')">
-              <div class="feature-icon">◎</div>
-              <h4>Deadline-First Planner</h4>
-              <p>Work backwards from your venue arrival deadline with persona buffers and delay tolerance.</p>
+          <section class="home-services" aria-labelledby="servicesTitle">
+            <div class="home-section-heading"><div><span class="section-eyebrow">TRAVEL, YOUR WAY</span><h2 id="servicesTitle">Everything for your journey</h2></div><span class="section-note">Explore RailGram services</span></div>
+            <div class="service-grid">
+              <button class="service-card" type="button" onclick="navigate('search')"><span class="service-icon icon-purple">▰</span><span class="service-title">Train search</span><span class="service-desc">Compare scheduled routes</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('planner')"><span class="service-icon icon-violet">◷</span><span class="service-title">Deadline planner</span><span class="service-desc">Build in your arrival buffer</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('status')"><span class="service-icon icon-blue">⌁</span><span class="service-title">Train status</span><span class="service-desc">Demo / scheduled data</span><span class="service-state">DEMO</span></button>
+              <button class="service-card" type="button" onclick="navigate('pnr')"><span class="service-icon icon-pink">▤</span><span class="service-title">PNR assistant</span><span class="service-desc">Sample preview only</span><span class="service-state">DEMO</span></button>
+              <button class="service-card" type="button" onclick="navigate('stations')"><span class="service-icon icon-teal">⌖</span><span class="service-title">Station guide</span><span class="service-desc">Explore 47 stations</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('delay')"><span class="service-icon icon-amber">ϟ</span><span class="service-title">Delay planner</span><span class="service-desc">Stress-test your schedule</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('budget')"><span class="service-icon icon-green">₹</span><span class="service-title">Travel budget</span><span class="service-desc">Track trip expenses</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('assistant')"><span class="service-icon icon-indigo">✦</span><span class="service-title">Travel assistant</span><span class="service-desc">AI and offline guidance</span><span class="service-arrow">↗</span></button>
+              <div class="service-card service-coming"><span class="service-icon icon-slate">⌂</span><span class="service-title">Hotels &amp; stays</span><span class="service-desc">Accommodation booking</span><span class="service-state coming-state">COMING SOON</span></div>
+              <div class="service-card service-coming"><span class="service-icon icon-slate">⌯</span><span class="service-title">Cab booking</span><span class="service-desc">Last-mile travel</span><span class="service-state coming-state">COMING SOON</span></div>
+              <div class="service-card service-coming"><span class="service-icon icon-slate">♨</span><span class="service-title">Food delivery</span><span class="service-desc">Meals for your journey</span><span class="service-state coming-state">COMING SOON</span></div>
+              <button class="service-card service-more" type="button" onclick="navigate('journeys')"><span class="service-icon icon-dark">＋</span><span class="service-title">More for your trip</span><span class="service-desc">Journeys, groups &amp; community</span><span class="service-arrow">↗</span></button>
             </div>
-            <div class="feature-card" onclick="navigate('search')">
-              <div class="feature-icon">⌕</div>
-              <h4>Smart Train Search</h4>
-              <p>Compare scheduled trains by duration, stops, class, train type, and departure window.</p>
-            </div>
-            <div class="feature-card" onclick="navigate('delay')">
-              <div class="feature-icon">⚡</div>
-              <h4>Delay Intelligence</h4>
-              <p>Stress-test how +15m to +120m delays flip trains from Safe to Tight, Risky, or Missed.</p>
-            </div>
-            <div class="feature-card" onclick="navigate('assistant')">
-              <div class="feature-icon">✦</div>
-              <h4>AI Travel Assistant</h4>
-              <p>Ask Gemini 2.5 Flash for buffer advice, route comparisons, and high-stakes checklists.</p>
-            </div>
-          </div>
+          </section>
 
-          <div class="grid-2 mt-3">
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">How RailGram Works</h3>
-                  <p class="card-sub">Built to remove arrival guesswork on high-stakes journeys</p>
-                </div>
-              </div>
-              <div class="list-item"><div><strong>1. Set your hard deadline</strong><div class="card-sub">Choose your exam, interview, hospital, flight, meeting, or personal travel target.</div></div></div>
-              <div class="list-item"><div><strong>2. Add last-mile &amp; reporting buffer</strong><div class="card-sub">Automatically adds cab/metro transit plus mandatory gate or check-in buffer.</div></div></div>
-              <div class="list-item"><div><strong>3. Stress-test delays before booking</strong><div class="card-sub">See exact spare buffer minutes and filter out trains that arrive too late.</div></div></div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">Data Transparency First</h3>
-                  <p class="card-sub">Every screen labels whether data is live, scheduled, estimated, or demo</p>
-                </div>
-              </div>
-              <div class="flex-row mb-2">
-                <span class="trust-pill trust-scheduled">Scheduled</span>
-                <span class="trust-pill trust-demo">Demo / Simulated</span>
-                <span class="trust-pill trust-unavailable">Live Unavailable</span>
-              </div>
-              <p class="card-sub" style="font-size:13.5px;line-height:1.6;">
-                RailGram never fabricates real-time GPS positions, PNR results, ticket fares, or platform assignments.
-                Timetable searches use our curated reference schedule (verify on IRCTC/NTES before travel). Live status &amp; PNR screens run in labelled Demo Mode until an authorized partner API is configured.
-              </p>
-              <div class="flex-row mt-2">
-                <button class="btn btn-soft btn-sm" onclick="navigate('stations')">Explore Stations</button>
-                <button class="btn btn-outline btn-sm" onclick="navigate('profile')">Provider Status</button>
-              </div>
-            </div>
-          </div>
+          <section class="home-bottom-grid">
+            <div class="home-promo-card"><div class="promo-copy"><span class="section-eyebrow">PLAN WITH CONFIDENCE</span><h3>Make your arrival the easy part.</h3><p>Work backwards from your exam, interview, flight, or appointment time.</p><button class="btn home-primary-btn" type="button" onclick="navigate('planner')">Try deadline planner <span aria-hidden="true">→</span></button></div><div class="promo-art" aria-hidden="true">◷<span>+ buffer</span></div></div>
+            <div class="home-data-card"><span class="data-shield">✓</span><div><h3>Clear about what’s live</h3><p>Schedules are reference data. Live tracking, PNR and availability need an authorized provider.</p><button type="button" onclick="navigate('profile')">View provider status <span aria-hidden="true">→</span></button></div></div>
+          </section>
         </section>
 
         <!-- 2. SMART TRAIN SEARCH -->
@@ -768,6 +729,12 @@
     </div>
   </div>
 
+  <nav class="mobile-quick-nav" aria-label="Quick navigation">
+    <button type="button" class="quick-nav-active" onclick="navigate('home')"><span>⌂</span>Home</button>
+    <button type="button" onclick="navigate('search')"><span>⌕</span>Search</button>
+    <button type="button" onclick="navigate('planner')"><span>◷</span>Planner</button>
+    <button type="button" onclick="navigate('profile')"><span>◉</span>Profile</button>
+  </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/static/js/core.js"></script>
