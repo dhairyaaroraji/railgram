@@ -73,12 +73,35 @@ function toggleSidebar(open) {
   $('sidebarBackdrop').classList.toggle('open', !!open);
 }
 
+const LANG_COPY = {
+  en: {brandTagline:'Every Railway Journey',navPlan:'PLAN',navHome:'Home',navSearch:'Smart Train Search',navPlanner:'Deadline Planner',navDelay:'Delay Intelligence',navTrack:'TRACK & EXPLORE',navStatus:'Live Train Status',navPnr:'PNR Assistant',navStations:'Station Intelligence',navAssistant:'AI Travel Assistant',navManage:'MANAGE & CONNECT',navJourneys:'My Journeys',navBudget:'Travel Budget',navGroups:'Group Travel',navCommunity:'Travel Community',navProfile:'Profile & Settings',scheduledMode:'Scheduled Timetable Mode',topPlanner:'Deadline Planner',heroKicker:'YOUR ALL-IN-ONE RAILWAY COMPANION',heroTitle:'Travel Smart<br/><span>with RailGram</span>',findTrain:'Find a train',planArrival:'Plan around a deadline',trustSchedule:'Scheduled timetable clearly labelled',artTagline:'Book · Track · Explore',searchKicker:'START YOUR JOURNEY',searchHeading:'Where would you like to go?',from:'From',to:'To',fromPlaceholder:'Choose departure station',toPlaceholder:'Choose destination station',journeyDate:'Journey date',searchTrains:'Search trains',mobileSearch:'Search',mobilePlanner:'Planner',mobileProfile:'Profile'},
+  hi: {brandTagline:'हर रेल यात्रा',navPlan:'योजना',navHome:'होम',navSearch:'ट्रेन खोजें',navPlanner:'समय योजना',navDelay:'देरी की जानकारी',navTrack:'ट्रैक करें और जानें',navStatus:'ट्रेन की स्थिति',navPnr:'PNR सहायक',navStations:'स्टेशन जानकारी',navAssistant:'AI यात्रा सहायक',navManage:'यात्रा प्रबंधन',navJourneys:'मेरी यात्राएँ',navBudget:'यात्रा बजट',navGroups:'समूह यात्रा',navCommunity:'यात्रा समुदाय',navProfile:'प्रोफ़ाइल और सेटिंग',scheduledMode:'समय-सारणी मोड',topPlanner:'समय योजना',heroKicker:'आपका संपूर्ण रेल यात्रा साथी',heroTitle:'स्मार्ट यात्रा करें<br/><span>RailGram के साथ</span>',findTrain:'ट्रेन खोजें',planArrival:'समय पर पहुँचने की योजना',trustSchedule:'समय-सारणी की जानकारी स्पष्ट रूप से दी गई है',artTagline:'बुक करें · ट्रैक करें · जानें',searchKicker:'अपनी यात्रा शुरू करें',searchHeading:'कहाँ जाना है?',from:'यहाँ से',to:'यहाँ तक',fromPlaceholder:'रवाना होने का स्टेशन चुनें',toPlaceholder:'मंज़िल का स्टेशन चुनें',journeyDate:'यात्रा की तारीख',searchTrains:'ट्रेन खोजें',mobileSearch:'खोजें',mobilePlanner:'योजना',mobileProfile:'प्रोफ़ाइल'}
+};
+const VIEW_TITLES_HI = {home:'RailGram',search:'ट्रेन खोज',planner:'समय योजना',delay:'देरी जानकारी',status:'ट्रेन स्थिति',pnr:'PNR सहायक',stations:'स्टेशन जानकारी',assistant:'यात्रा सहायक',journeys:'मेरी यात्राएँ',budget:'यात्रा बजट',groups:'समूह यात्रा',community:'यात्रा समुदाय',profile:'प्रोफ़ाइल'};
+function setLanguage(language) {
+  const lang = language === 'hi' ? 'hi' : 'en';
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('railgram-language', lang); } catch (_) {}
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = LANG_COPY[lang][el.dataset.i18n];
+    if (value !== undefined) el.innerHTML = value;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const value = LANG_COPY[lang][el.dataset.i18nPlaceholder];
+    if (value !== undefined) el.placeholder = value;
+  });
+  const select = $('languageSelect');
+  if (select && select.value !== lang) select.value = lang;
+  const currentTitle = $('topbarTitle');
+  if (currentTitle) currentTitle.textContent = lang === 'hi' ? (VIEW_TITLES_HI[AppState.currentView] || 'RailGram') : VIEW_TITLES[AppState.currentView];
+}
+
 function navigate(view) {
   if (!VIEW_TITLES[view]) view = 'home';
   AppState.currentView = view;
   document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-  $('topbarTitle').textContent = VIEW_TITLES[view];
+  $('topbarTitle').textContent = (document.documentElement.lang === 'hi' ? VIEW_TITLES_HI[view] : VIEW_TITLES[view]) || VIEW_TITLES[view];
   toggleSidebar(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
