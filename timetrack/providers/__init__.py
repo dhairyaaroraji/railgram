@@ -24,7 +24,11 @@ def get_station_provider():
 
 
 def get_provider_status_summary(config: dict) -> dict:
-    has_ext = bool(config.get('RAILWAY_API_KEY') and config.get('RAILWAY_API_BASE_URL'))
+    """Report active adapters, not the presence of generic API credentials.
+
+    The current provider factory uses local timetable/demo adapters. A configured
+    base URL or key alone cannot make live status or PNR data authoritative.
+    """
     return {
         'schedule_provider': {
             'name': 'Local Scheduled Timetable Catalog',
@@ -32,14 +36,18 @@ def get_provider_status_summary(config: dict) -> dict:
             'configured': True,
         },
         'live_status_provider': {
-            'name': 'Authorized External NTES Partner' if has_ext else 'Not Configured (Demo/Scheduled Mode)',
-            'data_status': DataTrustLevel.PROVIDER_REPORTED.value if has_ext else DataTrustLevel.UNAVAILABLE.value,
-            'configured': has_ext,
+            'name': 'CRIS/NTES approved adapter required',
+            'data_status': DataTrustLevel.UNAVAILABLE.value,
+            'configured': False,
+            'approval_required': True,
+            'adapter_ready': False,
         },
         'pnr_provider': {
-            'name': 'Authorized External PNR Partner' if has_ext else 'Not Configured (Demo Preview Only)',
-            'data_status': DataTrustLevel.PROVIDER_REPORTED.value if has_ext else DataTrustLevel.SIMULATED.value,
-            'configured': has_ext,
+            'name': 'IRCTC-approved PNR adapter required',
+            'data_status': DataTrustLevel.SIMULATED.value,
+            'configured': False,
+            'approval_required': True,
+            'adapter_ready': False,
         },
         'ai_provider': {
             'name': f"Google Gemini ({config.get('GEMINI_MODEL', 'gemini-2.5-flash')})" if config.get('GEMINI_API_KEY') else 'Deterministic Offline Fallback',
