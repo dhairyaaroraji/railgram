@@ -78,8 +78,8 @@
           <section class="home-hero" aria-labelledby="homeHeroTitle">
             <div class="home-hero-copy">
               <span class="home-kicker"><span class="kicker-dot"></span> <span data-i18n="heroKicker">YOUR ALL-IN-ONE RAILWAY COMPANION</span></span>
-              <h2 id="homeHeroTitle">Travel Smart<br/><span>with RailGram</span></h2>
-              <p>Book · Track · Explore — your railway journey starts here.</p>
+              <h2 id="homeHeroTitle" data-i18n="heroTitle">Travel Smart<br/><span>with RailGram</span></h2>
+              <p data-i18n="heroDescription">Book · Track · Explore — your railway journey starts here.</p>
               <div class="home-hero-actions">
                 <button class="btn home-primary-btn" type="button" onclick="navigate('search')"><span data-i18n="findTrain">Find a train</span> <span aria-hidden="true">→</span></button>
                 <button class="home-text-btn" type="button" onclick="navigate('planner')"><span data-i18n="planArrival">Plan around a deadline</span> <span aria-hidden="true">↗</span></button>
@@ -108,7 +108,7 @@
                 <div class="field home-date-field"><label for="homeDate" data-i18n="journeyDate">Journey date</label><input id="homeDate" type="date" required/></div>
                 <button type="submit" class="btn home-search-submit"><span aria-hidden="true">⌕</span> <span data-i18n="searchTrains">Search trains</span></button>
               </div>
-              <div class="home-search-meta"><span><b>47</b> stations</span><span><b>9</b> corridors</span><span class="meta-schedule">Scheduled data · verify before travel</span><button type="button" onclick="quickGoDeadline()">Need to arrive by a certain time? <b>Plan it →</b></button></div>
+              <div class="home-search-meta"><span><b>47</b> stations</span><span><b>9</b> corridors</span><span class="meta-schedule">Scheduled data · verify before travel</span><button type="button" onclick="quickGoDeadline()">Need to arrive by a certain time? <b data-i18n="planArrival">Plan it →</b></button></div>
             </form>
           </section>
 
