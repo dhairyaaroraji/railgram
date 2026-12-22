@@ -236,6 +236,13 @@ async function loadProviderStatus() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
+  const languageSelect = $('languageSelect');
+  if (languageSelect) {
+    let language = 'en';
+    try { language = localStorage.getItem('railgram-language') || 'en'; } catch (_) {}
+    setLanguage(language);
+    languageSelect.addEventListener('change', () => setLanguage(languageSelect.value));
+  }
   const d = todayISO();
   ['homeDate', 'smartDate', 'journey_date', 'delayDate', 'jDate', 'bookDate', 'expDate', 'grpDate'].forEach(id => {
     if ($(id)) $(id).value = d;
