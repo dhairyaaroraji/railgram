@@ -48,6 +48,13 @@ function applyPlannerPreset(src, dst, deadline24, venueMins, persona = 'standard
   $('plannerForm').requestSubmit();
 }
 
+function loadHomeDemoRoute() {
+  $('homeSource').value = 'Pune Jn (PUNE)';
+  $('homeDest').value = 'Mumbai CSMT (CSMT)';
+  $('homeDate').value = todayISO();
+  $('homeQuickForm')?.requestSubmit();
+}
+
 function quickGoDeadline() {
   const s = $('homeSource').value.trim();
   const d = $('homeDest').value.trim();
