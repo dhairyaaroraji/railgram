@@ -1052,3 +1052,30 @@ button.service-card:hover { transform: translateY(-3px); border-color: #cdb7f4; 
   .promo-art { flex-basis: 65px; width: 65px; height: 65px; border-radius: 21px; font-size: 36px; }.promo-art span { font-size: 7px; }
   .promo-copy h3,.home-data-card h3 { font-size: 12px; }.promo-copy p,.home-data-card p { font-size: 9px; }
 }
+
+/* Travel Smart railway hero banner and language picker */
+.language-switch { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; border: 1px solid #e7def7; border-radius: 10px; color: #6d28d9; background: #fff; }
+.language-icon { font-size: 14px; line-height: 1; }
+.language-switch select { max-width: 73px; border: 0; outline: 0; color: inherit; background: transparent; font-size: 11px; font-weight: 750; cursor: pointer; }
+.home-hero { grid-template-columns: minmax(0,.95fr) minmax(360px,1.05fr); background: radial-gradient(ellipse at 74% 10%,rgba(176,110,255,.36),transparent 38%),linear-gradient(128deg,#100b34 0%,#25105a 54%,#5120a8 100%); }
+.home-hero h2 { max-width: 520px; font-size: clamp(36px,4.2vw,56px); letter-spacing: -.045em; }
+.home-hero h2 span { color: #c394ff; }
+.home-hero-art { min-height: 280px; border-color: rgba(255,255,255,.1); background: linear-gradient(180deg,rgba(226,177,255,.22),transparent 54%),linear-gradient(145deg,#302068 4%,#7651b7 42%,#e39ad8 43%,#f9bdbe 56%,#40306d 57%,#17113d 100%); }
+.home-hero-art::before { content: ''; position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg,rgba(28,16,77,.72),rgba(28,16,77,.12) 58%,transparent); }
+.home-hero-art::after { z-index: 1; }
+.hero-sun { width: 160px; height: 160px; top: 22px; right: 12%; background: radial-gradient(circle at 35% 32%,#ffe2d5,#ea9bce 60%,rgba(153,102,224,.1)); box-shadow: 0 0 72px rgba(255,191,220,.34); opacity: .74; }
+.hero-land-back { height: 142px; bottom: 42px; background: linear-gradient(120deg,transparent 8%,#7756a7 9%,#33215e 65%,#251647 66%); }
+.hero-land-front { height: 116px; background: linear-gradient(120deg,#7951a5,#261747 70%); }
+.hero-train { z-index: 2; width: min(108%,560px); right: -18px; bottom: -8px; filter: drop-shadow(0 14px 17px rgba(9,5,28,.5)); }
+.art-caption { top: 18px; left: 18px; }
+.art-caption span { font-size: 13px; letter-spacing: .1em; }
+.art-caption small { color: #f0e7ff; font-size: 10px; }
+.mobile-quick-nav button span[data-i18n] { font-size: 9px; line-height: 1.2; }
+@media (max-width: 860px) {
+  .language-switch { padding: 0 6px; }.language-switch select { font-size: 10px; }
+  .home-hero-art { min-height: 235px; }
+}
+@media (max-width: 600px) {
+  .language-switch { min-height: 29px; }.language-icon { display: none; }
+  .home-hero h2 { font-size: 34px; }.home-hero-art { min-height: 175px; }
+}
