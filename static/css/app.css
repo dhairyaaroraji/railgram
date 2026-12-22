@@ -1116,3 +1116,18 @@ button.service-card:hover { transform: translateY(-3px); border-color: #cdb7f4; 
   .hero-land-front { bottom: -27px; height: 69px; }
   .home-search-card { margin: 10px 0 12px; width: 100%; }
 }
+/* Keep the scenic image as its own card above the journey form */
+.home-hero { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: 260px auto; gap: 14px; min-height: 0; padding: 0; overflow: visible; background: transparent; box-shadow: none; }
+.home-hero-copy { grid-area: 1 / 1; width: 60%; min-height: 260px; }
+.home-hero-art { position: relative; grid-area: 1 / 1; inset: auto; min-height: 260px; align-self: stretch; }
+.home-search-card { grid-area: 2 / 1; align-self: start; margin: 0; width: 100%; }
+@media (max-width: 860px) {
+  .home-hero { grid-template-rows: 235px auto; gap: 12px; }
+  .home-hero-copy { width: 63%; min-height: 235px; }
+  .home-hero-art { min-height: 235px; }
+}
+@media (max-width: 600px) {
+  .home-hero { grid-template-rows: 195px auto; gap: 10px; }
+  .home-hero-copy { width: 65%; min-height: 195px; }
+  .home-hero-art { min-height: 195px; }
+}
