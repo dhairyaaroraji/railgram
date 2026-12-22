@@ -19,29 +19,29 @@
         <div class="brand-mark">RG</div>
         <div class="brand-text">
           <strong>RailGram</strong>
-          <small>Every Railway Journey</small>
+          <small data-i18n="brandTagline">Every Railway Journey</small>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-group-label">Plan</div>
-        <button class="nav-item active" data-view="home" onclick="navigate('home')"><span class="nav-icon">⌂</span>Home</button>
-        <button class="nav-item" data-view="search" onclick="navigate('search')"><span class="nav-icon">⌕</span>Smart Train Search</button>
-        <button class="nav-item" data-view="planner" onclick="navigate('planner')"><span class="nav-icon">◎</span>Deadline Planner<span class="nav-badge">USP</span></button>
-        <button class="nav-item" data-view="delay" onclick="navigate('delay')"><span class="nav-icon">⚡</span>Delay Intelligence</button>
+        <div class="nav-group-label" data-i18n="navPlan">Plan</div>
+        <button class="nav-item active" data-view="home" onclick="navigate('home')"><span class="nav-icon">⌂</span><span class="nav-label" data-i18n="navHome">Home</span></button>
+        <button class="nav-item" data-view="search" onclick="navigate('search')"><span class="nav-icon">⌕</span><span class="nav-label" data-i18n="navSearch">Smart Train Search</span></button>
+        <button class="nav-item" data-view="planner" onclick="navigate('planner')"><span class="nav-icon">◎</span><span class="nav-label" data-i18n="navPlanner">Deadline Planner</span><span class="nav-badge">USP</span></button>
+        <button class="nav-item" data-view="delay" onclick="navigate('delay')"><span class="nav-icon">⚡</span><span class="nav-label" data-i18n="navDelay">Delay Intelligence</span></button>
 
-        <div class="nav-group-label">Track &amp; Explore</div>
-        <button class="nav-item" data-view="status" onclick="navigate('status')"><span class="nav-icon">◉</span>Live Train Status</button>
-        <button class="nav-item" data-view="pnr" onclick="navigate('pnr')"><span class="nav-icon">▤</span>PNR Assistant</button>
-        <button class="nav-item" data-view="stations" onclick="navigate('stations')"><span class="nav-icon">⌖</span>Station Intelligence</button>
-        <button class="nav-item" data-view="assistant" onclick="navigate('assistant')"><span class="nav-icon">✦</span>AI Travel Assistant</button>
+        <div class="nav-group-label" data-i18n="navTrack">Track &amp; Explore</div>
+        <button class="nav-item" data-view="status" onclick="navigate('status')"><span class="nav-icon">◉</span><span class="nav-label" data-i18n="navStatus">Live Train Status</span></button>
+        <button class="nav-item" data-view="pnr" onclick="navigate('pnr')"><span class="nav-icon">▤</span><span class="nav-label" data-i18n="navPnr">PNR Assistant</span></button>
+        <button class="nav-item" data-view="stations" onclick="navigate('stations')"><span class="nav-icon">⌖</span><span class="nav-label" data-i18n="navStations">Station Intelligence</span></button>
+        <button class="nav-item" data-view="assistant" onclick="navigate('assistant')"><span class="nav-icon">✦</span><span class="nav-label" data-i18n="navAssistant">AI Travel Assistant</span></button>
 
-        <div class="nav-group-label">Manage &amp; Connect</div>
-        <button class="nav-item" data-view="journeys" onclick="navigate('journeys')"><span class="nav-icon">☰</span>My Journeys</button>
-        <button class="nav-item" data-view="budget" onclick="navigate('budget')"><span class="nav-icon">₹</span>Travel Budget</button>
-        <button class="nav-item" data-view="groups" onclick="navigate('groups')"><span class="nav-icon">⊕</span>Group Travel</button>
-        <button class="nav-item" data-view="community" onclick="navigate('community')"><span class="nav-icon">◫</span>Travel Community</button>
-        <button class="nav-item" data-view="profile" onclick="navigate('profile')"><span class="nav-icon">⚙</span>Profile &amp; Settings</button>
+        <div class="nav-group-label" data-i18n="navManage">Manage &amp; Connect</div>
+        <button class="nav-item" data-view="journeys" onclick="navigate('journeys')"><span class="nav-icon">☰</span><span class="nav-label" data-i18n="navJourneys">My Journeys</span></button>
+        <button class="nav-item" data-view="budget" onclick="navigate('budget')"><span class="nav-icon">₹</span><span class="nav-label" data-i18n="navBudget">Travel Budget</span></button>
+        <button class="nav-item" data-view="groups" onclick="navigate('groups')"><span class="nav-icon">⊕</span><span class="nav-label" data-i18n="navGroups">Group Travel</span></button>
+        <button class="nav-item" data-view="community" onclick="navigate('community')"><span class="nav-icon">◫</span><span class="nav-label" data-i18n="navCommunity">Travel Community</span></button>
+        <button class="nav-item" data-view="profile" onclick="navigate('profile')"><span class="nav-icon">⚙</span><span class="nav-label" data-i18n="navProfile">Profile &amp; Settings</span></button>
       </nav>
 
       <div class="sidebar-footer">
@@ -64,9 +64,10 @@
           <h1 class="topbar-title" id="topbarTitle">RailGram</h1>
         </div>
         <div class="topbar-right">
-          <span class="trust-pill trust-scheduled hide-mobile" id="globalDataBadge">Scheduled Timetable Mode</span>
+          <label class="language-switch"><span class="language-icon" aria-hidden="true">文</span><select id="languageSelect" aria-label="Select language"><option value="en">EN</option><option value="hi">हिंदी</option></select></label>
+          <span class="trust-pill trust-scheduled hide-mobile" id="globalDataBadge" data-i18n="scheduledMode">Scheduled Timetable Mode</span>
           <button class="btn-icon" type="button" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">☾</button>
-          <button class="btn btn-primary btn-sm hide-mobile" type="button" onclick="navigate('planner')">Deadline Planner</button>
+          <button class="btn btn-primary btn-sm hide-mobile" type="button" onclick="navigate('planner')" data-i18n="topPlanner">Deadline Planner</button>
         </div>
       </header>
 
@@ -76,14 +77,14 @@
         <section class="view-section active" id="view-home">
           <section class="home-hero" aria-labelledby="homeHeroTitle">
             <div class="home-hero-copy">
-              <span class="home-kicker"><span class="kicker-dot"></span> YOUR ALL-IN-ONE RAILWAY COMPANION</span>
-              <h2 id="homeHeroTitle">More than just<br/><span>train tickets.</span></h2>
-              <p>Plan smarter, find the right train, and stay ready for every stop along the way.</p>
+              <span class="home-kicker"><span class="kicker-dot"></span> <span data-i18n="heroKicker">YOUR ALL-IN-ONE RAILWAY COMPANION</span></span>
+              <h2 id="homeHeroTitle">Travel Smart<br/><span>with RailGram</span></h2>
+              <p>Book · Track · Explore — your railway journey starts here.</p>
               <div class="home-hero-actions">
-                <button class="btn home-primary-btn" type="button" onclick="navigate('search')">Find a train <span aria-hidden="true">→</span></button>
-                <button class="home-text-btn" type="button" onclick="navigate('planner')">Plan around a deadline <span aria-hidden="true">↗</span></button>
+                <button class="btn home-primary-btn" type="button" onclick="navigate('search')"><span data-i18n="findTrain">Find a train</span> <span aria-hidden="true">→</span></button>
+                <button class="home-text-btn" type="button" onclick="navigate('planner')"><span data-i18n="planArrival">Plan around a deadline</span> <span aria-hidden="true">↗</span></button>
               </div>
-              <div class="hero-trust-row"><span class="hero-trust-icon">✓</span> Scheduled timetable clearly labelled</div>
+              <div class="hero-trust-row"><span class="hero-trust-icon">✓</span> <span data-i18n="trustSchedule">Scheduled timetable clearly labelled</span></div>
             </div>
             <div class="home-hero-art" aria-hidden="true">
               <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
@@ -95,17 +96,17 @@
                 <path d="M35 177h419c-22 22-48 31-78 31H35z" fill="url(#trainNose)"/><path d="M45 217h366" stroke="#f5caff" stroke-width="8" stroke-linecap="round"/><path d="M74 242h300M112 261h245" stroke="#c7a6ff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
                 <circle cx="112" cy="209" r="20" fill="#24124f"/><circle cx="112" cy="209" r="9" fill="#bd9cff"/><circle cx="359" cy="207" r="20" fill="#24124f"/><circle cx="359" cy="207" r="9" fill="#bd9cff"/><path d="M446 168l27-23" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
               </svg>
-              <div class="art-caption"><span>RAILGRAM</span><small>Every railway journey</small></div>
+              <div class="art-caption"><span>RAILGRAM</span><small data-i18n="artTagline">Book · Track · Explore</small></div>
               <div class="art-chip"><span>31</span><small>scheduled trains</small></div>
             </div>
             <form class="home-search-card" id="homeQuickForm">
-              <div class="home-search-heading"><div><span class="search-eyebrow">START YOUR JOURNEY</span><h3>Where would you like to go?</h3></div><span class="search-route-icon" aria-hidden="true">↗</span></div>
+              <div class="home-search-heading"><div><span class="search-eyebrow"><span data-i18n="searchKicker">START YOUR JOURNEY</span></span><h3 data-i18n="searchHeading">Where would you like to go?</h3></div><span class="search-route-icon" aria-hidden="true">↗</span></div>
               <div class="home-search-fields">
-                <div class="field"><label for="homeSource">From</label><div class="station-wrap"><input id="homeSource" placeholder="Choose departure station" autocomplete="off" required/><div class="station-list" id="homeSource-list" hidden></div></div></div>
+                <div class="field"><label for="homeSource" data-i18n="from">From</label><div class="station-wrap"><input id="homeSource" placeholder="Choose departure station" data-i18n-placeholder="fromPlaceholder" autocomplete="off" required/><div class="station-list" id="homeSource-list" hidden></div></div></div>
                 <button class="swap-stations" type="button" onclick="swapInputs('homeSource','homeDest')" aria-label="Swap stations">⇄</button>
-                <div class="field"><label for="homeDest">To</label><div class="station-wrap"><input id="homeDest" placeholder="Choose destination station" autocomplete="off" required/><div class="station-list" id="homeDest-list" hidden></div></div></div>
-                <div class="field home-date-field"><label for="homeDate">Journey date</label><input id="homeDate" type="date" required/></div>
-                <button type="submit" class="btn home-search-submit"><span aria-hidden="true">⌕</span> Search trains</button>
+                <div class="field"><label for="homeDest" data-i18n="to">To</label><div class="station-wrap"><input id="homeDest" placeholder="Choose destination station" data-i18n-placeholder="toPlaceholder" autocomplete="off" required/><div class="station-list" id="homeDest-list" hidden></div></div></div>
+                <div class="field home-date-field"><label for="homeDate" data-i18n="journeyDate">Journey date</label><input id="homeDate" type="date" required/></div>
+                <button type="submit" class="btn home-search-submit"><span aria-hidden="true">⌕</span> <span data-i18n="searchTrains">Search trains</span></button>
               </div>
               <div class="home-search-meta"><span><b>47</b> stations</span><span><b>9</b> corridors</span><span class="meta-schedule">Scheduled data · verify before travel</span><button type="button" onclick="quickGoDeadline()">Need to arrive by a certain time? <b>Plan it →</b></button></div>
             </form>
@@ -730,10 +731,10 @@
   </div>
 
   <nav class="mobile-quick-nav" aria-label="Quick navigation">
-    <button type="button" class="quick-nav-active" onclick="navigate('home')"><span>⌂</span>Home</button>
-    <button type="button" onclick="navigate('search')"><span>⌕</span>Search</button>
-    <button type="button" onclick="navigate('planner')"><span>◷</span>Planner</button>
-    <button type="button" onclick="navigate('profile')"><span>◉</span>Profile</button>
+    <button type="button" class="quick-nav-active" onclick="navigate('home')"><span>⌂</span><span data-i18n="navHome">Home</span></button>
+    <button type="button" onclick="navigate('search')"><span>⌕</span><span data-i18n="mobileSearch">Search</span></button>
+    <button type="button" onclick="navigate('planner')"><span>◷</span><span data-i18n="mobilePlanner">Planner</span></button>
+    <button type="button" onclick="navigate('profile')"><span>◉</span><span data-i18n="mobileProfile">Profile</span></button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
