@@ -1272,7 +1272,7 @@ a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,23
  .lookup-submit { grid-column:3; grid-row:2; }
 }
 
-/* Keep quick lookups before the route planner inside the home hero grid */
-.home-quick-lookups { grid-area:2 / 1; grid-row:2; }
-.home-search-card { grid-area:3 / 1; grid-row:3; }
+/* Keep route search first, followed by train/station quick lookups */
+.home-search-card { grid-area:2 / 1; grid-row:2; }
+.home-quick-lookups { grid-area:3 / 1; grid-row:3; }
 .home-demo-route { grid-area:4 / 1; grid-row:4; }
