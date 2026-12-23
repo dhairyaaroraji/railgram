@@ -134,6 +134,16 @@
             </div>
           </section>
 
+          <section class="home-upcoming" aria-labelledby="homeUpcomingTitle">
+            <div class="home-section-heading">
+              <div><span class="section-eyebrow">YOUR TRAVEL DESK</span><h2 id="homeUpcomingTitle">Upcoming journeys</h2></div>
+              <button class="home-section-link" type="button" onclick="navigate('journeys')">View all journeys <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="homeUpcomingList" class="home-upcoming-list" aria-live="polite">
+              <div class="home-upcoming-empty"><span class="upcoming-empty-icon" aria-hidden="true">↗</span><div><strong>Your next trip, all in one place</strong><p>Save a train from search or the planner and it will appear here.</p></div><button class="btn btn-outline btn-sm" type="button" onclick="navigate('search')">Find a train</button></div>
+            </div>
+          </section>
+
           <section class="home-bottom-grid">
             <div class="home-promo-card"><div class="promo-copy"><span class="section-eyebrow">PLAN WITH CONFIDENCE</span><h3>Make your arrival the easy part.</h3><p>Work backwards from your exam, interview, flight, or appointment time.</p><button class="btn home-primary-btn" type="button" onclick="navigate('planner')">Try deadline planner <span aria-hidden="true">→</span></button></div><div class="promo-art" aria-hidden="true">◷<span>+ buffer</span></div></div>
             <div class="home-data-card"><span class="data-shield">✓</span><div><h3>Clear about what’s live</h3><p>Schedules are reference data. Live tracking, PNR and availability need an authorized provider.</p><button type="button" onclick="navigate('profile')">View provider status <span aria-hidden="true">→</span></button></div></div>

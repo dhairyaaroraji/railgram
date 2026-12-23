@@ -491,6 +491,7 @@ async function changePassword() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadHomeUpcoming();
   $('liveStatusForm')?.addEventListener('submit', e => { e.preventDefault(); trackTrain(); });
   $('pnrForm')?.addEventListener('submit', e => { e.preventDefault(); checkPNR(); });
 
@@ -525,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
       notes: $('jNotes').value, status: $('jStatus').value,
     }));
     showToast(d.error || d.message);
-    if (!d.error) { e.target.reset(); $('jDate').value = todayISO(); toggleAddJourneyForm(false); loadSavedJourneys(); }
+    if (!d.error) { e.target.reset(); $('jDate').value = todayISO(); toggleAddJourneyForm(false); loadSavedJourneys(); loadHomeUpcoming(); }
   });
 
   $('demoBookingForm')?.addEventListener('submit', async e => {
@@ -581,3 +582,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!d.error) { e.target.reset(); loadCommunityPosts(); }
   });
 });
+
+/* --- HOME JOURNEY SNAPSHOT: shows only journeys saved by the signed-in/session user --- */
+async function loadHomeUpcoming() {
+  const wrap = $('homeUpcomingList');
+  if (!wrap) return;
+  const d = await api('/api/journeys');
+  if (d.error) {
+    wrap.innerHTML = '<div class="home-upcoming-empty"><div><strong>Journeys could not be loaded</strong><p>Please try again in a moment.</p></div><button class="btn btn-outline btn-sm" type="button" onclick="loadHomeUpcoming()">Retry</button></div>';
+    return;
+  }
+  const rows = (d.journeys || [])
+    .filter(j => ['Planned', 'Upcoming', 'In Progress'].includes(j.status))
+    .sort((a, b) => String(a.journey_date || '').localeCompare(String(b.journey_date || '')))
+    .slice(0, 3);
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="home-upcoming-empty"><span class="upcoming-empty-icon" aria-hidden="true">↗</span><div><strong>Your next trip, all in one place</strong><p>Save a train from search or the planner and it will appear here.</p></div><button class="btn btn-outline btn-sm" type="button" onclick="navigate(\'search\')">Find a train</button></div>';
+    return;
+  }
+  wrap.replaceChildren();
+  rows.forEach(j => {
+    const card = document.createElement('article');
+    card.className = 'upcoming-journey-card';
+    const date = j.journey_date ? new Date(j.journey_date + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'Date not set';
+    card.innerHTML = `<div class="upcoming-date"><span>${esc(date)}</span><span class="trust-pill">${esc(j.status)}</span></div>
+      <h3>${esc(j.source)} <span aria-hidden="true">→</span> ${esc(j.destination)}</h3>
+      <p>${j.train_number ? 'Train ' + esc(j.train_number) + ' · ' : ''}${j.deadline ? 'Arrive by ' + esc(j.deadline) : 'Saved journey'}</p>
+      <button class="upcoming-open" type="button" aria-label="Open saved journeys">Journey details <span aria-hidden="true">↗</span></button>`;
+    card.querySelector('.upcoming-open').addEventListener('click', () => navigate('journeys'));
+    wrap.appendChild(card);
+  });
+}
