@@ -587,6 +587,11 @@ document.addEventListener('DOMContentLoaded', () => {
 async function loadHomeUpcoming() {
   const wrap = $('homeUpcomingList');
   if (!wrap) return;
+  if (typeof refreshProfile === 'function') await refreshProfile();
+  if (!AppState.user) {
+    wrap.innerHTML = '<div class="home-upcoming-empty"><span class="upcoming-empty-icon" aria-hidden="true">↗</span><div><strong>Sign in to see your saved journeys</strong><pYour upcoming trips will appear here once you sign in and save a train.</p></div><button class="btn btn-primary btn-sm" type="button" onclick="navigate(\'profile\')">Sign in</button></div>';
+    return;
+  }
   const d = await api('/api/journeys');
   if (d.error) {
     wrap.innerHTML = '<div class="home-upcoming-empty"><div><strong>Journeys could not be loaded</strong><p>Please try again in a moment.</p></div><button class="btn btn-outline btn-sm" type="button" onclick="loadHomeUpcoming()">Retry</button></div>';
