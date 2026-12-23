@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/static/css/app.css?v=mobile-usability-20261223"/>
+  <link rel="stylesheet" href="/static/css/app.css?v=service-icons-search-feedback-20261223"/>
 </head>
 <body>
   <div class="app-shell">
@@ -102,28 +102,29 @@
             </div>
           <section class="home-quick-lookups" aria-label="Train and station quick lookup">
             <form id="homeTrainLookupForm" class="lookup-card">
-              <span class="lookup-icon" aria-hidden="true">🚆</span>
+              <span class="lookup-icon" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#train"></use></svg></span>
               <div class="lookup-copy"><label for="homeTrainLookup">Train No. / Train Name</label><p>Open the scheduled route lookup</p></div>
               <input id="homeTrainLookup" aria-label="Train number or name" placeholder="e.g. 12124 or Deccan Queen" required/>
-              <button class="lookup-submit" type="submit" aria-label="Search train">⌕</button>
+              <button class="lookup-submit" type="submit" aria-label="Search train"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#search"></use></svg></button>
             </form>
             <form id="homeStationBoardForm" class="lookup-card">
-              <span class="lookup-icon lookup-icon-live" aria-hidden="true">◉</span>
+              <span class="lookup-icon lookup-icon-live" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#pin"></use></svg></span>
               <div class="lookup-copy"><label for="homeStationBoard">Station departure board</label><p>Scheduled departures · not live</p></div>
               <input id="homeStationBoard" aria-label="Station code or name" placeholder="e.g. NDLS or New Delhi" required/>
-              <button class="lookup-submit" type="submit" aria-label="Search station">⌕</button>
+              <button class="lookup-submit" type="submit" aria-label="Search station"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#search"></use></svg></button>
             </form>
           </section>
 
             <form class="home-search-card" id="homeQuickForm">
               <div class="home-search-heading"><div><span class="search-eyebrow"><span data-i18n="searchKicker">START YOUR JOURNEY</span></span><h3 data-i18n="searchHeading">Where would you like to go?</h3></div><span class="search-route-icon" aria-hidden="true">↗</span></div>
               <div class="home-search-fields">
-                <div class="field"><label for="homeSource" data-i18n="from">From</label><div class="station-wrap"><input id="homeSource" placeholder="Choose departure station" data-i18n-placeholder="fromPlaceholder" autocomplete="off" required/><div class="station-list" id="homeSource-list" hidden></div></div></div>
+                <div class="field"><label for="homeSource" data-i18n="from">From</label><div class="station-wrap"><input id="homeSource" placeholder="Choose departure station" data-i18n-placeholder="fromPlaceholder" aria-describedby="homeSearchFeedback" autocomplete="off" required/><div class="station-list" id="homeSource-list" hidden></div></div></div>
                 <button class="swap-stations" type="button" onclick="swapInputs('homeSource','homeDest')" aria-label="Swap stations">⇄</button>
-                <div class="field"><label for="homeDest" data-i18n="to">To</label><div class="station-wrap"><input id="homeDest" placeholder="Choose destination station" data-i18n-placeholder="toPlaceholder" autocomplete="off" required/><div class="station-list" id="homeDest-list" hidden></div></div></div>
+                <div class="field"><label for="homeDest" data-i18n="to">To</label><div class="station-wrap"><input id="homeDest" placeholder="Choose destination station" data-i18n-placeholder="toPlaceholder" aria-describedby="homeSearchFeedback" autocomplete="off" required/><div class="station-list" id="homeDest-list" hidden></div></div></div>
                 <div class="field home-date-field"><label for="homeDate" data-i18n="journeyDate">Journey date</label><input id="homeDate" type="date" required/></div>
-                <button type="submit" class="btn home-search-submit"><span aria-hidden="true">⌕</span> <span data-i18n="searchTrains">Search trains</span></button>
+                <button type="submit" class="btn home-search-submit"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#search"></use></svg> <span data-i18n="searchTrains">Search trains</span></button>
               </div>
+              <p class="home-search-feedback" id="homeSearchFeedback" role="alert" hidden></p>
               <div class="home-search-meta"><span><b>47</b> stations</span><span><b>9</b> corridors</span><span class="meta-schedule">Scheduled data · verify before travel</span><button type="button" onclick="quickGoDeadline()">Need to arrive by a certain time? <b data-i18n="planArrival">Plan it →</b></button></div>
             </form>
             <div class="home-demo-route">
@@ -135,18 +136,18 @@
           <section class="home-services" aria-labelledby="servicesTitle">
             <div class="home-section-heading"><div><span class="section-eyebrow">TRAVEL, YOUR WAY</span><h2 id="servicesTitle">Everything for your journey</h2></div><span class="section-note">Explore RailGram services</span></div>
             <div class="service-grid">
-              <button class="service-card" type="button" onclick="navigate('search')"><span class="service-icon icon-purple">▰</span><span class="service-title">Train search</span><span class="service-desc">Compare scheduled routes</span><span class="service-arrow">↗</span></button>
-              <button class="service-card" type="button" onclick="navigate('planner')"><span class="service-icon icon-violet">◷</span><span class="service-title">Deadline planner</span><span class="service-desc">Build in your arrival buffer</span><span class="service-arrow">↗</span></button>
-              <button class="service-card" type="button" onclick="navigate('status')"><span class="service-icon icon-blue">⌁</span><span class="service-title">Train status</span><span class="service-desc">Demo / scheduled data</span><span class="service-state">DEMO</span></button>
-              <button class="service-card" type="button" onclick="navigate('pnr')"><span class="service-icon icon-pink">▤</span><span class="service-title">PNR assistant</span><span class="service-desc">Sample preview only</span><span class="service-state">DEMO</span></button>
-              <button class="service-card" type="button" onclick="navigate('stations')"><span class="service-icon icon-teal">⌖</span><span class="service-title">Station guide</span><span class="service-desc">Explore 47 stations</span><span class="service-arrow">↗</span></button>
-              <button class="service-card" type="button" onclick="navigate('delay')"><span class="service-icon icon-amber">ϟ</span><span class="service-title">Delay planner</span><span class="service-desc">Stress-test your schedule</span><span class="service-arrow">↗</span></button>
-              <button class="service-card" type="button" onclick="navigate('budget')"><span class="service-icon icon-green">₹</span><span class="service-title">Travel budget</span><span class="service-desc">Track trip expenses</span><span class="service-arrow">↗</span></button>
-              <button class="service-card" type="button" onclick="navigate('assistant')"><span class="service-icon icon-indigo">✦</span><span class="service-title">Travel assistant</span><span class="service-desc">AI and offline guidance</span><span class="service-arrow">↗</span></button>
-              <a class="service-card service-external" href="https://www.makemytrip.com/hotels/" target="_blank" rel="noopener noreferrer" aria-label="Search hotels on MakeMyTrip in a new tab"><span class="service-icon icon-purple">⌂</span><span class="service-title">Hotels &amp; stays</span><span class="service-desc">Search stays on MakeMyTrip</span><span class="service-state partner-state">OPEN MAKEMYTRIP ↗</span></a>
-              <a class="service-card service-external" href="https://rapido.bike/?lan=en" target="_blank" rel="noopener noreferrer" aria-label="Open Rapido in a new tab"><span class="service-icon icon-blue">⌯</span><span class="service-title">Cab booking</span><span class="service-desc">Open Rapido for bike, auto or cab rides</span><span class="service-state partner-state">OPEN RAPIDO ↗</span></a>
-              <a class="service-card service-external" href="https://www.swiggy.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Swiggy in a new tab"><span class="service-icon icon-amber">♨</span><span class="service-title">Food delivery</span><span class="service-desc">Order food on Swiggy</span><span class="service-state partner-state">OPEN SWIGGY ↗</span></a>
-              <button class="service-card service-more" type="button" onclick="navigate('journeys')"><span class="service-icon icon-dark">＋</span><span class="service-title">More for your trip</span><span class="service-desc">Journeys, groups &amp; community</span><span class="service-arrow">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('search')"><span class="service-icon icon-purple" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#train"></use></svg></span><span class="service-title">Train search</span><span class="service-desc">Compare scheduled routes</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('planner')"><span class="service-icon icon-violet" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#clock"></use></svg></span><span class="service-title">Deadline planner</span><span class="service-desc">Build in your arrival buffer</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('status')"><span class="service-icon icon-blue" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#activity"></use></svg></span><span class="service-title">Train status</span><span class="service-desc">Demo / scheduled data</span><span class="service-state">DEMO</span></button>
+              <button class="service-card" type="button" onclick="navigate('pnr')"><span class="service-icon icon-pink" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#ticket"></use></svg></span><span class="service-title">PNR assistant</span><span class="service-desc">Sample preview only</span><span class="service-state">DEMO</span></button>
+              <button class="service-card" type="button" onclick="navigate('stations')"><span class="service-icon icon-teal" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#pin"></use></svg></span><span class="service-title">Station guide</span><span class="service-desc">Explore 47 stations</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('delay')"><span class="service-icon icon-amber" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#bolt"></use></svg></span><span class="service-title">Delay planner</span><span class="service-desc">Stress-test your schedule</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('budget')"><span class="service-icon icon-green" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#wallet"></use></svg></span><span class="service-title">Travel budget</span><span class="service-desc">Track trip expenses</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <button class="service-card" type="button" onclick="navigate('assistant')"><span class="service-icon icon-indigo" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#spark"></use></svg></span><span class="service-title">Travel assistant</span><span class="service-desc">AI and offline guidance</span><span class="service-arrow" aria-hidden="true">↗</span></button>
+              <a class="service-card service-external" href="https://www.makemytrip.com/hotels/" target="_blank" rel="noopener noreferrer" aria-label="Search hotels on MakeMyTrip in a new tab"><span class="service-icon icon-purple" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#hotel"></use></svg></span><span class="service-title">Hotels &amp; stays</span><span class="service-desc">Search stays on MakeMyTrip</span><span class="service-state partner-state">OPEN MAKEMYTRIP ↗</span></a>
+              <a class="service-card service-external" href="https://rapido.bike/?lan=en" target="_blank" rel="noopener noreferrer" aria-label="Open Rapido in a new tab"><span class="service-icon icon-blue" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#car"></use></svg></span><span class="service-title">Cab booking</span><span class="service-desc">Open Rapido for bike, auto or cab rides</span><span class="service-state partner-state">OPEN RAPIDO ↗</span></a>
+              <a class="service-card service-external" href="https://www.swiggy.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Swiggy in a new tab"><span class="service-icon icon-amber" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#food"></use></svg></span><span class="service-title">Food delivery</span><span class="service-desc">Order food on Swiggy</span><span class="service-state partner-state">OPEN SWIGGY ↗</span></a>
+              <button class="service-card service-more" type="button" onclick="navigate('journeys')"><span class="service-icon icon-dark" aria-hidden="true"><svg class="rail-icon" aria-hidden="true" focusable="false"><use href="/static/images/railgram-icons.svg#plus"></use></svg></span><span class="service-title">More for your trip</span><span class="service-desc">Journeys, groups &amp; community</span><span class="service-arrow" aria-hidden="true">↗</span></button>
             </div>
           </section>
 
@@ -782,7 +783,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/static/js/core.js"></script>
-  <script src="/static/js/planner.js"></script>
+  <script src="/static/js/planner.js?v=home-route-feedback-20261223"></script>
   <script src="/static/js/modules.js"></script>
 </body>
 </html>

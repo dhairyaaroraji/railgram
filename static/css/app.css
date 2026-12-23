@@ -1283,6 +1283,16 @@ a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,23
 /* Keep the spaces between the homepage search cards white. */
 .home-hero { background:#fff; box-shadow:none; }
 
+.rail-icon { display:block; width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.service-icon .rail-icon, .lookup-icon .rail-icon { width:22px; height:22px; }
+.lookup-submit .rail-icon { width:20px; height:20px; }
+.home-search-submit .rail-icon { width:18px; height:18px; }
+.service-card { border-color:var(--border); background:var(--surface); }
+.service-card .service-title { color:var(--ink); font-size:15px; }
+.service-card .service-desc { color:var(--ink-muted); font-size:12px; line-height:1.4; }
+.home-search-feedback { margin:12px 0 0; padding:10px 12px; border:1px solid var(--missed-border); border-radius:10px; background:var(--missed-bg); color:var(--ink); font-size:14px; }
+.home-search-fields input[aria-invalid="true"] { border-color:var(--missed); }
+
 .brand-mark { display:block; object-fit:cover; background:none; border-radius:10px; }
 .topbar-brand-icon { display:none; width:32px; height:32px; object-fit:cover; border-radius:8px; flex-shrink:0; }
 @media (max-width:700px) {

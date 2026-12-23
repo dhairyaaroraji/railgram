@@ -55,6 +55,20 @@ function loadHomeDemoRoute() {
   $('homeQuickForm')?.requestSubmit();
 }
 
+function homeStationKey(value) {
+  const normalized = value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const station = (AppState.stations || []).find(s =>
+    [s.code, s.name, s.display].some(v => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ') === normalized)
+  );
+  return station ? station.code.toLowerCase() : (normalized.match(/\(([a-z0-9]+)\)$/)?.[1] || normalized);
+}
+
+function clearHomeSearchFeedback() {
+  const feedback = $('homeSearchFeedback');
+  if (feedback) { feedback.hidden = true; feedback.textContent = ''; }
+  ['homeSource', 'homeDest'].forEach(id => $(id)?.removeAttribute('aria-invalid'));
+}
+
 function quickGoDeadline() {
   const s = $('homeSource').value.trim();
   const d = $('homeDest').value.trim();
@@ -435,8 +449,25 @@ function renderDelayMatrix(data) {
 document.addEventListener('DOMContentLoaded', () => {
   ['hour12', 'minute12', 'ampm'].forEach(id => $(id)?.addEventListener('change', syncDeadlineTime));
 
+  ['homeSource', 'homeDest'].forEach(id => $(id)?.addEventListener('input', clearHomeSearchFeedback));
+  document.querySelector('#homeQuickForm .swap-stations')?.addEventListener('click', clearHomeSearchFeedback);
+
   $('homeQuickForm')?.addEventListener('submit', e => {
     e.preventDefault();
+    clearHomeSearchFeedback();
+    const source = $('homeSource').value.trim();
+    const destination = $('homeDest').value.trim();
+    if (source && destination && homeStationKey(source) === homeStationKey(destination)) {
+      const feedback = $('homeSearchFeedback');
+      feedback.textContent = document.documentElement.lang === 'hi'
+        ? 'प्रस्थान और गंतव्य के लिए अलग-अलग स्टेशन चुनें।'
+        : 'Choose different stations for departure and destination.';
+      feedback.hidden = false;
+      $('homeSource').setAttribute('aria-invalid', 'true');
+      $('homeDest').setAttribute('aria-invalid', 'true');
+      $('homeDest').focus();
+      return;
+    }
     $('smartSource').value = $('homeSource').value;
     $('smartDest').value = $('homeDest').value;
     $('smartDate').value = $('homeDate').value;
