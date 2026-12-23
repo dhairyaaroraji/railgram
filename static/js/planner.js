@@ -133,7 +133,7 @@ async function saveTrainToJourneys(train, journeyDate, deadline = '', venueName 
     status: 'Upcoming',
   }));
   if (res.error) showToast(res.error);
-  else showToast('Saved to My Journeys!');
+  else { showToast('Saved to My Journeys!'); loadHomeUpcoming(); }
 }
 
 function sendToDemoBooking(train, journeyDate) {
