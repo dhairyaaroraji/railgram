@@ -80,7 +80,7 @@ async function loadStationsList(query = '') {
   const d = await api('/api/stations?q=' + encodeURIComponent(query));
   if (!d.stations || !d.stations.length) {
     wrap.innerHTML = `<div class="empty-state"><strong>No stations matched</strong>Try searching NDLS, CSMT, PUNE, HWH, or KOTA.</div>`;
-    return;
+    return [];
   }
   wrap.replaceChildren();
   d.stations.forEach(st => {
@@ -94,6 +94,21 @@ async function loadStationsList(query = '') {
     row.onclick = () => loadStationDetail(st.code);
     wrap.appendChild(row);
   });
+  return d.stations;
+}
+
+async function openStationDepartureBoard() {
+  const query = $('homeStationBoard').value.trim();
+  if (!query) return;
+  navigate('stations');
+  $('stationSearchInput').value = query;
+  const stations = await loadStationsList(query);
+  const normalized = query.toLowerCase();
+  const match = (stations || []).find(st =>
+    String(st.code || '').toLowerCase() === normalized ||
+    String(st.name || '').toLowerCase() === normalized
+  );
+  if (match) loadStationDetail(match.code);
 }
 
 async function loadStationDetail(code) {
@@ -492,6 +507,19 @@ async function changePassword() {
 
 document.addEventListener('DOMContentLoaded', () => {
   loadHomeUpcoming();
+  $('homeTrainLookupForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const query = $('homeTrainLookup').value.trim();
+    if (!query) return;
+    navigate('status');
+    $('trainNumber').value = query;
+    trackTrain();
+  });
+  $('homeStationBoardForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    openStationDepartureBoard();
+  });
+
   $('liveStatusForm')?.addEventListener('submit', e => { e.preventDefault(); trackTrain(); });
   $('pnrForm')?.addEventListener('submit', e => { e.preventDefault(); checkPNR(); });
 
