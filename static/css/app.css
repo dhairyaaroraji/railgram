@@ -1243,3 +1243,7 @@ a.service-card.service-external:hover { color:inherit; text-decoration:none; }
 a.service-card.service-external:hover { transform:translateY(-3px); border-color:#bfd7f8; box-shadow:var(--shadow-md); }
 a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,232,.42); outline-offset:3px; }
 .service-state.partner-state { max-width:calc(100% - 2px); color:#1356ad; background:#edf4ff; border-color:#d6e5fb; font-size:9px; letter-spacing:.025em; }
+
+/* Provider links are active services, so keep them at full contrast like other cards */
+.service-card.service-external { opacity:1; color:var(--ink); background:var(--surface); }
+.service-card.service-external .service-title { color:var(--ink); }
