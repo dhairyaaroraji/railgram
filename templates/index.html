@@ -441,6 +441,13 @@
               <label>Search Station by Name, Code, City, or State</label>
               <input id="stationSearchInput" placeholder="e.g. NDLS, Pune, Howrah, Kota, Katpadi..." oninput="loadStationsList(this.value)"/>
             </div>
+            <div class="notice notice-info mt-2">
+              <span>ℹ</span>
+              <div>
+                This guide shows scheduled station information. For current arrivals and departures, check the official NTES board.
+                <div class="mt-1"><a class="btn btn-outline btn-sm" href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener noreferrer">Open live station board ↗</a></div>
+              </div>
+            </div>
           </div>
           <div class="grid-2 mt-2">
             <div class="card" id="stationsListWrap" style="max-height:560px;overflow-y:auto;"></div>
