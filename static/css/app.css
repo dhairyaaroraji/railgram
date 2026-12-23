@@ -1280,6 +1280,9 @@ a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,23
 .home-quick-lookups { grid-area:3 / 1; grid-row:3; }
 .home-demo-route { grid-area:4 / 1; grid-row:4; }
 
+/* Keep the spaces between the homepage search cards white. */
+.home-hero { background:#fff; box-shadow:none; }
+
 .brand-mark { display:block; object-fit:cover; background:none; border-radius:10px; }
 .topbar-brand-icon { display:none; width:32px; height:32px; object-fit:cover; border-radius:8px; flex-shrink:0; }
 @media (max-width:700px) {
