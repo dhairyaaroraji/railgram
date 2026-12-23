@@ -4,19 +4,19 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>RailGram — One Platform. Every Railway Journey.</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f38'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ERG%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/images/railgram-favicon.png"/>
   <meta name="description" content="India's all-in-one intelligent railway companion with backward-chained deadline-first train discovery, smart search, delay stress-testing, station intelligence, and AI travel assistance."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/static/css/app.css?v=hero-desktop-framing-20261223"/>
+  <link rel="stylesheet" href="/static/css/app.css?v=railgram-brand-20261223"/>
 </head>
 <body>
   <div class="app-shell">
     <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
       <div class="sidebar-brand" onclick="navigate('home')">
-        <div class="brand-mark">RG</div>
+        <img class="brand-mark" src="/static/images/railgram-logo-mark.png" alt="" width="38" height="38"/>
         <div class="brand-text">
           <strong>RailGram</strong>
           <small data-i18n="brandTagline">Every Railway Journey</small>
@@ -61,6 +61,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="menu-btn" type="button" aria-label="Open menu" onclick="toggleSidebar(true)">☰</button>
+          <img class="topbar-brand-icon" src="/static/images/railgram-logo-mark.png" alt="" width="32" height="32"/>
           <h1 class="topbar-title" id="topbarTitle">RailGram</h1>
         </div>
         <div class="topbar-right">
