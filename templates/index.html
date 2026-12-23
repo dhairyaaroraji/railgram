@@ -99,6 +99,21 @@
               <div class="art-caption"><span>RAILGRAM</span><small data-i18n="artTagline">Book · Track · Explore</small></div>
               <div class="art-chip"><span>31</span><small>scheduled trains</small></div>
             </div>
+          <section class="home-quick-lookups" aria-label="Train and station quick lookup">
+            <form id="homeTrainLookupForm" class="lookup-card">
+              <span class="lookup-icon" aria-hidden="true">🚆</span>
+              <div class="lookup-copy"><label for="homeTrainLookup">Train No. / Train Name</label><p>Open the scheduled route lookup</p></div>
+              <input id="homeTrainLookup" aria-label="Train number or name" placeholder="e.g. 12124 or Deccan Queen" required/>
+              <button class="lookup-submit" type="submit" aria-label="Search train">⌕</button>
+            </form>
+            <form id="homeStationBoardForm" class="lookup-card">
+              <span class="lookup-icon lookup-icon-live" aria-hidden="true">◉</span>
+              <div class="lookup-copy"><label for="homeStationBoard">Station departure board</label><p>Scheduled departures · not live</p></div>
+              <input id="homeStationBoard" aria-label="Station code or name" placeholder="e.g. NDLS or New Delhi" required/>
+              <button class="lookup-submit" type="submit" aria-label="Search station">⌕</button>
+            </form>
+          </section>
+
             <form class="home-search-card" id="homeQuickForm">
               <div class="home-search-heading"><div><span class="search-eyebrow"><span data-i18n="searchKicker">START YOUR JOURNEY</span></span><h3 data-i18n="searchHeading">Where would you like to go?</h3></div><span class="search-route-icon" aria-hidden="true">↗</span></div>
               <div class="home-search-fields">
@@ -114,21 +129,6 @@
               <span data-i18n="sampleRouteHint">New to RailGram? Try a scheduled sample route.</span>
               <button class="home-demo-route-button" type="button" onclick="loadHomeDemoRoute()"><span data-i18n="sampleRouteLabel">Pune → Mumbai sample</span><span aria-hidden="true">↗</span></button>
             </div>
-          </section>
-
-          <section class="home-quick-lookups" aria-label="Train and station quick lookup">
-            <form id="homeTrainLookupForm" class="lookup-card">
-              <span class="lookup-icon" aria-hidden="true">🚆</span>
-              <div class="lookup-copy"><label for="homeTrainLookup">Train No. / Train Name</label><p>Open the scheduled route lookup</p></div>
-              <input id="homeTrainLookup" aria-label="Train number or name" placeholder="e.g. 12124 or Deccan Queen" required/>
-              <button class="lookup-submit" type="submit" aria-label="Search train">⌕</button>
-            </form>
-            <form id="homeStationBoardForm" class="lookup-card">
-              <span class="lookup-icon lookup-icon-live" aria-hidden="true">◉</span>
-              <div class="lookup-copy"><label for="homeStationBoard">Station departure board</label><p>Scheduled departures · not live</p></div>
-              <input id="homeStationBoard" aria-label="Station code or name" placeholder="e.g. NDLS or New Delhi" required/>
-              <button class="lookup-submit" type="submit" aria-label="Search station">⌕</button>
-            </form>
           </section>
 
           <section class="home-services" aria-labelledby="servicesTitle">
