@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/static/css/app.css?v=partner-card-contrast-20261223"/>
+  <link rel="stylesheet" href="/static/css/app.css?v=homepage-quick-lookups-20261223"/>
 </head>
 <body>
   <div class="app-shell">
@@ -114,6 +114,21 @@
               <span data-i18n="sampleRouteHint">New to RailGram? Try a scheduled sample route.</span>
               <button class="home-demo-route-button" type="button" onclick="loadHomeDemoRoute()"><span data-i18n="sampleRouteLabel">Pune → Mumbai sample</span><span aria-hidden="true">↗</span></button>
             </div>
+          </section>
+
+          <section class="home-quick-lookups" aria-label="Train and station quick lookup">
+            <form id="homeTrainLookupForm" class="lookup-card">
+              <span class="lookup-icon" aria-hidden="true">🚆</span>
+              <div class="lookup-copy"><label for="homeTrainLookup">Train No. / Train Name</label><p>Open the scheduled route lookup</p></div>
+              <input id="homeTrainLookup" aria-label="Train number or name" placeholder="e.g. 12124 or Deccan Queen" required/>
+              <button class="lookup-submit" type="submit" aria-label="Search train">⌕</button>
+            </form>
+            <form id="homeStationBoardForm" class="lookup-card">
+              <span class="lookup-icon lookup-icon-live" aria-hidden="true">◉</span>
+              <div class="lookup-copy"><label for="homeStationBoard">Station departure board</label><p>Scheduled departures · not live</p></div>
+              <input id="homeStationBoard" aria-label="Station code or name" placeholder="e.g. NDLS or New Delhi" required/>
+              <button class="lookup-submit" type="submit" aria-label="Search station">⌕</button>
+            </form>
           </section>
 
           <section class="home-services" aria-labelledby="servicesTitle">
