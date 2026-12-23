@@ -1247,7 +1247,9 @@ a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,23
 /* Provider links are active services, so keep them at full contrast like other cards */
 .service-card.service-external { opacity:1; color:var(--ink); background:var(--surface); }
 .service-card.service-external .service-title { color:var(--ink); }
-.service-card.service-external .icon-slate { color:#365fe4; background:#eaf0ff; }
+.service-card.service-external .icon-purple { color:#7738db; background:#f0e9ff; }
+.service-card.service-external .icon-blue { color:#365fe4; background:#eaf0ff; }
+.service-card.service-external .icon-amber { color:#b95f20; background:#fff0e2; }
 
 
 /* Homepage quick lookups */
