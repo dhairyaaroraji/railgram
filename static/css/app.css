@@ -1369,3 +1369,90 @@ a.service-card.service-external:focus-visible { outline:3px solid rgba(23,105,23
   .mobile-quick-nav { display: none; }
   .content-wrap { padding-bottom: 24px; }
 }
+
+/* The homepage has a few legacy light-only colors; bind them to the active theme. */
+body.dark-theme {
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+}
+body.dark-theme .topbar {
+  background: rgba(15, 28, 46, .92);
+  border-bottom-color: var(--border);
+}
+body.dark-theme .topbar-title { color: var(--ink); }
+body.dark-theme .home-hero {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+body.dark-theme .home-search-card,
+body.dark-theme .lookup-card,
+body.dark-theme .service-card,
+body.dark-theme .home-upcoming,
+body.dark-theme .upcoming-journey-card,
+body.dark-theme .home-demo-route {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+body.dark-theme .home-search-heading h3,
+body.dark-theme .home-section-heading h2,
+body.dark-theme .lookup-copy label,
+body.dark-theme .service-card .service-title,
+body.dark-theme .upcoming-journey-card h3 { color: var(--ink); }
+body.dark-theme .search-eyebrow,
+body.dark-theme .home-search-fields .field label,
+body.dark-theme .home-search-meta,
+body.dark-theme .home-search-meta button,
+body.dark-theme .service-card .service-desc,
+body.dark-theme .lookup-copy p,
+body.dark-theme .section-note { color: var(--ink-muted); }
+body.dark-theme .home-search-fields .field input,
+body.dark-theme .lookup-card input,
+body.dark-theme .view-section .field input,
+body.dark-theme .view-section .field select,
+body.dark-theme .view-section .field textarea {
+  color: var(--ink);
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+  color-scheme: dark;
+}
+body.dark-theme .home-search-fields .field input::placeholder,
+body.dark-theme .lookup-card input::placeholder,
+body.dark-theme .view-section .field input::placeholder,
+body.dark-theme .view-section .field textarea::placeholder { color: var(--ink-muted); }
+body.dark-theme .search-route-icon,
+body.dark-theme .swap-stations,
+body.dark-theme .lookup-icon,
+body.dark-theme .home-data-card .data-shield {
+  color: #8dbbff;
+  background: rgba(59, 130, 246, .14);
+  border-color: rgba(96, 165, 250, .25);
+}
+body.dark-theme .lookup-icon-live,
+body.dark-theme .service-icon.icon-amber {
+  color: #ffc184;
+  background: rgba(240, 138, 66, .14);
+}
+body.dark-theme .service-state.partner-state {
+  color: #a9ceff;
+  background: rgba(59, 130, 246, .14);
+  border-color: rgba(96, 165, 250, .28);
+}
+body.dark-theme .home-demo-route-button {
+  color: #b9d5ff;
+  background: rgba(59, 130, 246, .12);
+  border-color: rgba(96, 165, 250, .28);
+}
+body.dark-theme .mobile-quick-nav {
+  background: rgba(15, 28, 46, .96);
+  border-color: var(--border);
+}
+body.dark-theme .menu-btn,
+body.dark-theme .btn-icon {
+  color: var(--ink);
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+body.dark-theme .home-promo-card { box-shadow: var(--shadow-md); }
