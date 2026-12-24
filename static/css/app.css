@@ -1456,3 +1456,17 @@ body.dark-theme .btn-icon {
   border-color: var(--border);
 }
 body.dark-theme .home-promo-card { box-shadow: var(--shadow-md); }
+body.dark-theme .home-data-card {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+body.dark-theme .home-data-card h3 { color: var(--ink); }
+body.dark-theme .home-data-card p { color: var(--ink-muted); }
+body.dark-theme .home-data-card button { color: #8dbbff; }
+body.dark-theme .language-switch {
+  color: #a9ceff;
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
